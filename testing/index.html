@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://www.directivecraft.com/testing/" />
   <title>How FreqCraft Is Tested — Release QA · Directive Craft LLC</title>
-  <meta name="description" content="How Directive Craft tests FreqCraft before release: 342 automated tests, a two-device physical release gate, severity-triaged known issues, and a written ship / no-ship decision." />
+  <meta name="description" content="How Directive Craft tests FreqCraft before release: 417 automated tests, a two-device physical release gate, severity-triaged known issues, and a written ship / no-ship decision." />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -397,13 +397,13 @@
 
     <div class="readout" aria-label="Procedure at a glance">
       <div class="readout-inner">
-        <div class="cell"><span class="k">Automated tests</span><span class="v">342</span></div>
+        <div class="cell"><span class="k">Automated tests</span><span class="v">417</span></div>
         <div class="cell"><span class="k">Manual procedures</span><span class="v">22</span></div>
         <div class="cell"><span class="k">Physical devices</span><span class="v">02</span></div>
         <div class="cell"><span class="k">Known issues</span><span class="v">Sev</span></div>
         <div class="cell"><span class="k">Gate decision</span><span class="v">Written</span></div>
       </div>
-      <p class="readout-note">342 automated tests and 22 manual procedures, run on two physical handsets. Counts verified against the source before publishing. The automated suite has already earned its keep twice: it caught a readout-overflow defect, and later a teardown race that four rounds of code review missed. Both are documented below.</p>
+      <p class="readout-note">417 automated tests and 22 manual procedures, run on two physical handsets. Counts verified against the source before publishing. The automated suite has already earned its keep twice: it caught a readout-overflow defect, and later a teardown race that four rounds of code review missed. Both are documented below.</p>
     </div>
 
     <section class="doc-head">
@@ -411,11 +411,11 @@
         <div class="doc-title">FreqCraft Mobile QA Test SOP</div>
         <div class="doc-meta">
           Version 1.5 &nbsp;·&nbsp; 2026-11-17 &nbsp;·&nbsp; Directive Craft LLC<br>
-          App: FreqCraft Android 1.2.0 (Flutter/Dart) &nbsp;·&nbsp; Status: ACTIVE, release QA procedure
+          App: FreqCraft Android 1.2.1 (Flutter/Dart) &nbsp;·&nbsp; Status: ACTIVE, release QA procedure
         </div>
         <div class="doc-purpose">
           <p><strong>Purpose.</strong> Define and execute pre-launch QA across two layers: an automated adversarial suite, then hands-on device work, a manual pass on the primary handset (Phase A) and physical-device release qualification on both handsets (Phase B). Phase B is the release gate; the app bundle is not submitted to the store until every Phase B criterion is met.</p>
-          <p><strong>Scope.</strong> FreqCraft 1.2.0, Android only, including multi-voice sessions, binaural or isochronic per voice, drift / hold / return, the live waveform visualizer and timed-session behavior. Out of scope: iOS, accessibility/TalkBack (deferred). <strong>Trigger:</strong> developer declares the build ready for QA, run the automated suite first, then Phase A, then Phase B.</p>
+          <p><strong>Scope.</strong> FreqCraft 1.2.1, Android only, including multi-voice sessions, binaural or isochronic per voice, drift / hold / return, the Setup graph, the frequency-limit advisories, the live waveform visualizer and timed-session behavior. Out of scope: iOS, accessibility/TalkBack (deferred). <strong>Trigger:</strong> developer declares the build ready for QA, run the automated suite first, then Phase A, then Phase B.</p>
         </div>
       </div>
     </section>
@@ -427,9 +427,9 @@
         <p class="phase-sub">The adversarial suite is the first gate. It runs the build through input it was never meant to receive, and must pass clean before a human tests anything. It needs no device and no tether, so it runs on every change rather than once per release.</p>
 
         <div class="envbox">
-          <b>Location:</b> test/, 25 files, 342 widget and unit tests, pumped at 720x1604<br>
+          <b>Location:</b> test/, 28 files, 417 widget and unit tests, pumped at 720x1604<br>
           <b>Run:</b> <code>flutter analyze</code> then <code>flutter test</code><br>
-          <b>Gate:</b> analyze clean AND 342/342 green before manual testing begins. Analyze gates the build, not the other way round: a missing import fails a Gradle build in 49 seconds that analyze catches in four.
+          <b>Gate:</b> analyze clean AND 417/417 green before manual testing begins. Analyze gates the build, not the other way round: a missing import fails a Gradle build in 49 seconds that analyze catches in four.
         </div>
 
         <div class="test">
@@ -446,7 +446,7 @@
             <li>Timed-session REMAINING readout show / clear.</li>
           </ul>
           <div class="result note"><b>Implementation note</b> no <code>pumpAndSettle</code>: the live waveform animates continuously, so it never returns and the suite would hang. Use <code>pump(Duration)</code> only.</div>
-          <div class="result"><b>Pass</b> 342/342 green, no device. Any failure is fixed and the suite re-run before Phase A.</div>
+          <div class="result"><b>Pass</b> 417/417 green, no device. Any failure is fixed and the suite re-run before Phase A.</div>
         </div>
       </div>
     </section>
@@ -716,7 +716,7 @@
           <h3>Release Gate Checklist</h3>
           <p>Every item must be checked before the app bundle is submitted.</p>
           <ul class="steps">
-            <li>Automated suite: analyze clean and 342/342 green.</li>
+            <li>Automated suite: analyze clean and 417/417 green.</li>
             <li>B-1: all Phase A tests pass on the physical device.</li>
             <li>B-2 / B-3: binaural beat perception and isochronic pulses confirmed.</li>
             <li>B-4: background mixing confirmed, does not mute other apps.</li>
@@ -758,7 +758,8 @@
           <b>v1.3</b> &nbsp;2026-07-05, Adversarial suite expanded 29 &rarr; 44 on-device checks; added 12 unit tests (56 automated total). Physical testing run on two handsets (Moto G7 Power + Pixel 6 Pro). Logged the teardown-race defect (STOP) the suite caught after code review missed it, fixed and verified. Counts verified against source.<br>
           <b>v1.4</b> &nbsp;2026-08-29, Stamped to app 1.1.0 (five-voice sessions). Automated coverage restated: <b>211 widget and unit tests</b> replacing the 56, and the suite no longer needs a tethered device, so it runs on every change instead of once per release. Fleet updated, the Pixel 6 Pro is out; the Moto G 2025 (Android 16) is in, pairing oldest-supported with newest-supported. Counts verified against source: 15 files, 211 green, analyze clean.<br>
           &nbsp;&nbsp;&nbsp;&nbsp;<i>Also v1.4</i>, the emulator layer is retired and the process is now two layers, not three. The development machine could not run an Android emulator well enough to trust its audio, so Phase A moved onto the primary handset and Phase B became the second-handset and signed-bundle gate. Known issue P5 (channel reversal at low beat frequency) is withdrawn with it: it was only ever observed in that emulator and never reproduced on hardware.<br>
-          <b>v1.5</b> &nbsp;2026-11-17, Stamped to app 1.2.0 (binaural or isochronic chosen per voice; drift / hold / return). Automated coverage 211 &rarr; <b>342 widget and unit tests</b> in 25 files. A-3 rewritten for per-voice mode; A-4 now checks that a value commits when you tap away; A-11 corrected to the ten factory presets the build ships.
+          <b>v1.5</b> &nbsp;2026-11-17, Stamped to app 1.2.0 (binaural or isochronic chosen per voice; drift / hold / return). Automated coverage 211 &rarr; <b>342 widget and unit tests</b> in 25 files. A-3 rewritten for per-voice mode; A-4 now checks that a value commits when you tap away; A-11 corrected to the ten factory presets the build ships.<br>
+          <b>v1.6</b> &nbsp;2026-12-01, Stamped to app 1.2.1 (drift steps on both legs; the Setup graph shows what played; carrier, ear and pulse limits with advisories that show the value played). Automated coverage 342 &rarr; <b>417 widget and unit tests</b> in 28 files. Counts verified against source: 417 green.
         </div>
       </div>
     </section>
@@ -783,7 +784,7 @@
           <a class="email-link" href="#">Contact</a>
         </nav>
       </div>
-      <p class="foot-rev">FreqCraft QA SOP · Doc DC-000-T · App 1.2.0 · No tracking on this page</p>
+      <p class="foot-rev">FreqCraft QA SOP · Doc DC-000-T · App 1.2.1 · No tracking on this page</p>
     </div>
   </footer>
 
