@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="canonical" href="https://www.directivecraft.com/metercraft/privacy/" />
+  <title>MeterCraft Privacy Policy — Directive Craft LLC</title>
+  <meta name="description" content="MeterCraft privacy policy. The metronome collects nothing, has no internet permission, and keeps your settings, songs and setlists on your phone." />
+  <link rel="icon" href="/favicon.ico" sizes="any" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
+  <link rel="stylesheet" href="../../assets/fonts.css" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --ink:        #14304C;
+      --ink-sunk:   #10283F;
+      --rule:       #2E5175;
+      --rule-soft:  #23415F;
+      --chalk:      #EEF2F6;
+      --chalk-dim:  #A6C1D8;
+      --cyan:       #6FA6C8;
+      --signal:     #F26E4C;
+      --grid:       rgba(166,193,216,0.16);  /* blueprint dot grid — tune the alpha here */
+
+      --display: 'Archivo', system-ui, 'Segoe UI', Roboto, sans-serif;
+      --body:    'Public Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+      --mono:    'JetBrains Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+
+      --col: 44rem;
+      --wide: 48rem;
+      --pad: clamp(20px, 5vw, 40px);
+    }
+
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+
+    body {
+      background-color: var(--ink);
+      /* Blueprint dot grid — two dotted rules crossing at 36px squares.
+         Scrolls with the page: it is the paper the sheet sits on, not an overlay. */
+      background-image:
+        radial-gradient(circle at 1px 1px, var(--grid) 0.75px, transparent 0.85px),
+        radial-gradient(circle at 1px 1px, var(--grid) 0.75px, transparent 0.85px);
+      background-size: 36px 5px, 5px 36px;
+      color: var(--chalk);
+      font-family: var(--body);
+      font-size: 16px;
+      line-height: 1.62;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
+    }
+
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 9px;
+      border: 1px solid var(--rule-soft);
+      pointer-events: none;
+      z-index: 5;
+    }
+    @media (max-width: 720px) { body::before { inset: 5px; } }
+
+    ::selection { background: var(--signal); color: #1A1A1A; }
+    :focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; border-radius: 1px; }
+    * { scrollbar-color: var(--rule) transparent; }
+    ::-webkit-scrollbar { width: 12px; height: 12px; }
+    ::-webkit-scrollbar-track { background: var(--ink-sunk); }
+    ::-webkit-scrollbar-thumb { background: var(--rule); border: 3px solid var(--ink-sunk); }
+
+    main {
+      max-width: var(--wide);
+      margin: 0 auto;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule-soft);
+    }
+    .sheet { padding: 0 var(--pad); }
+    .col { max-width: var(--col); }
+
+    a {
+      color: var(--signal);
+      text-decoration: underline;
+      text-decoration-thickness: 1px;
+      text-underline-offset: 0.18em;
+      text-decoration-color: color-mix(in srgb, var(--signal) 55%, transparent);
+      transition: text-decoration-color 0.15s ease;
+    }
+    a:hover { text-decoration-color: var(--signal); }
+
+    /* ── MASTHEAD ─────────────────────────────────────── */
+    header {
+      border-bottom: 2px solid var(--cyan);
+      max-width: var(--wide);
+      margin: 0 auto;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule-soft);
+    }
+    .titleblock {
+      padding: 0 var(--pad);
+      display: grid;
+      grid-template-columns: 1fr auto auto auto;
+      align-items: stretch;
+    }
+    .titleblock > * { display: flex; align-items: center; padding: 15px 0; }
+    .titleblock > * + * {
+      border-left: 1px solid var(--rule-soft);
+      padding-left: 20px;
+      margin-left: 20px;
+    }
+    .wordmark { display: flex; align-items: center; gap: 11px; text-decoration: none; color: var(--chalk); }
+    .wordmark:hover { text-decoration: none; }
+    .wordmark svg { display: block; flex: none; }
+    .wordmark b { font-family: var(--display); font-size: 1.06rem; font-weight: 700; letter-spacing: 0.01em; }
+    .tb-field { flex-direction: column; align-items: flex-start; gap: 2px; }
+    .tb-field .k { font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cyan); }
+    /* ── SHEET INDEX (header nav) ─────────────────────── */
+    .sheet-index {
+      padding: 10px var(--pad);
+      border-top: 1px solid var(--rule-soft);
+      display: flex; flex-wrap: wrap; gap: 8px 22px;
+      font-family: var(--mono); font-size: 0.78rem;
+    }
+    .sheet-index a { color: var(--chalk-dim); text-decoration: none; }
+    .sheet-index a:hover { color: var(--signal); }
+    .sheet-index a:focus-visible { outline: 2px solid var(--signal); outline-offset: 3px; }
+
+    .tb-field .v { font-family: var(--mono); font-size: 0.8rem; color: var(--chalk-dim); white-space: nowrap; }
+    .tb-field .v a { color: var(--chalk-dim); text-decoration-color: color-mix(in srgb, var(--chalk-dim) 45%, transparent); }
+    .tb-field .v a:hover { color: var(--signal); text-decoration-color: var(--signal); }
+
+    /* ── PAGE HEAD ────────────────────────────────────── */
+    .page-head { padding: clamp(40px, 6vw, 64px) 0 clamp(28px, 4vw, 40px); }
+    h1 {
+      font-family: var(--display);
+      font-size: clamp(2rem, 5vw, 3rem);
+      font-weight: 700;
+      line-height: 1.07;
+      letter-spacing: -0.021em;
+      color: var(--chalk);
+      margin-bottom: 12px;
+    }
+    .effective { font-family: var(--mono); font-size: 0.78rem; color: var(--cyan); letter-spacing: 0.04em; }
+
+    .lead {
+      font-size: 1.06rem;
+      line-height: 1.66;
+      color: var(--chalk-dim);
+      max-width: 56ch;
+      padding: 22px 0 0;
+      margin-top: 24px;
+      border-top: 1px solid var(--rule-soft);
+    }
+    .lead strong { color: var(--chalk); font-weight: 500; }
+
+    /* ── FACT READOUT ─────────────────────────────────── */
+    .readout {
+      background: var(--ink-sunk);
+      border-top: 1px solid var(--rule);
+      border-bottom: 1px solid var(--rule);
+    }
+    .readout-inner {
+      padding: 4px var(--pad);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+    }
+    .cell { padding: 18px 20px 16px; border-left: 1px solid var(--rule-soft); }
+    .cell:nth-child(3n+1) { border-left: 0; padding-left: 0; }
+    .cell:nth-child(-n+3) { border-top: 0; }
+    .cell:nth-child(n+4) { border-top: 1px solid var(--rule-soft); }
+    .cell .k {
+      font-family: var(--mono); font-size: 0.7rem; letter-spacing: 0.08em;
+      text-transform: uppercase; color: var(--cyan); display: block; margin-bottom: 9px;
+    }
+    .cell .v {
+      font-family: var(--mono); font-size: clamp(1.1rem, 3vw, 1.4rem);
+      font-weight: 500; color: var(--chalk); font-variant-numeric: tabular-nums; letter-spacing: 0.01em;
+    }
+
+    /* ── POLICY ───────────────────────────────────────── */
+    .policy { padding: clamp(34px, 4.5vw, 48px) 0; }
+    .policy + .policy { border-top: 1px solid var(--rule-soft); }
+    h2 {
+      font-family: var(--display);
+      font-size: clamp(1.02rem, 2vw, 1.2rem);
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--chalk);
+      margin-bottom: 18px;
+    }
+    .policy p { color: var(--chalk-dim); max-width: 62ch; margin-bottom: 14px; }
+    .policy p:last-child { margin-bottom: 0; }
+    .policy p strong { color: var(--chalk); font-weight: 500; }
+
+    /* ── FOOTER ───────────────────────────────────────── */
+    footer {
+      border-top: 2px solid var(--cyan);
+      padding: 26px 0 clamp(32px, 6vw, 52px);
+      max-width: var(--wide);
+      margin: 0 auto;
+      border-left: 1px solid var(--rule);
+      border-right: 1px solid var(--rule-soft);
+    }
+    .foot-top {
+      display: flex; justify-content: space-between; align-items: baseline;
+      flex-wrap: wrap; gap: 14px 30px; margin-bottom: 20px;
+    }
+    .foot-mark { font-family: var(--display); font-weight: 700; font-size: 0.92rem; letter-spacing: 0.02em; color: var(--chalk-dim); }
+    .foot-links { display: flex; flex-wrap: wrap; gap: 8px 24px; font-family: var(--mono); font-size: 0.78rem; }
+    .foot-rev {
+      font-family: var(--mono); font-size: 0.72rem; letter-spacing: 0.03em; color: var(--cyan);
+      border-top: 1px solid var(--rule-soft); padding-top: 16px; max-width: 60ch;
+    }
+
+    @media (max-width: 720px) {
+      .titleblock { grid-template-columns: 1fr; gap: 2px; padding: 12px var(--pad) 13px; }
+      .titleblock > * { padding: 3px 0; }
+      .titleblock > .wordmark { padding-bottom: 11px; }
+      .titleblock > * + * { border-left: 0; padding-left: 0; margin-left: 0; }
+      .tb-field { flex-direction: row; gap: 7px; align-items: baseline; }
+      .tb-field .k { min-width: 3.4rem; }
+      .readout-inner { grid-template-columns: 1fr 1fr; }
+      .cell { padding: 15px 16px; border-left: 0; }
+      .cell:nth-child(odd) { padding-left: 0; }
+      .cell:nth-child(even) { border-left: 1px solid var(--rule-soft); }
+      .cell:nth-child(n+3) { border-top: 1px solid var(--rule-soft); }
+      .cell:nth-child(-n+2) { border-top: 0; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="titleblock">
+      <a class="wordmark" href="/">
+        <svg width="22" height="24" viewBox="0 0 22 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <polygon points="11,1.5 20.5,10 11,22.5 1.5,10" stroke="#6FA6C8" stroke-width="1.25" fill="none" stroke-linejoin="round"/>
+          <path d="M11 5.5 V14.5 M6.5 10 H15.5" stroke="#6FA6C8" stroke-width="1" stroke-linecap="round" opacity="0.65"/>
+          <circle cx="11" cy="10" r="1.15" fill="#EEF2F6"/>
+        </svg>
+        <b>DirectiveCraft</b>
+      </a>
+      <div class="tb-field"><span class="k">Doc</span><span class="v">DC-004-P</span></div>
+      <div class="tb-field"><span class="k">Sheet</span><span class="v">MeterCraft privacy</span></div>
+      <div class="tb-field"><span class="k">Home</span><span class="v"><a href="/">&larr; Back</a></span></div>
+    </div>
+    <nav class="sheet-index" aria-label="Pages">
+      <a href="/">Home</a>
+      <a href="/testing">Test report</a>
+      <a href="/privacy">Privacy</a>
+      <a href="/lyecraft/privacy/">LyeCraft privacy</a>
+      <a href="https://freqcraft.app" target="_blank" rel="noopener noreferrer">FreqCraft</a>
+      <a class="email-link" href="#">Contact</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="sheet col">
+        <h1>MeterCraft Privacy Policy</h1>
+        <p class="effective">Effective 2026-12-06 &nbsp;·&nbsp; MeterCraft for Android &nbsp;·&nbsp; Directive Craft LLC</p>
+        <p class="lead">
+          MeterCraft collects nothing. It has no internet permission, so it cannot send
+          anything off your phone. No account, no analytics, no ads, no tracking.
+          <strong>Your songs and setlists go nowhere you don&rsquo;t send them.</strong>
+        </p>
+      </div>
+    </section>
+
+    <div class="readout" aria-label="Privacy facts">
+      <div class="readout-inner">
+        <div class="cell"><span class="k">Internet permission</span><span class="v">None</span></div>
+        <div class="cell"><span class="k">Data collected</span><span class="v">None</span></div>
+        <div class="cell"><span class="k">Account</span><span class="v">None</span></div>
+        <div class="cell"><span class="k">Analytics</span><span class="v">None</span></div>
+        <div class="cell"><span class="k">Advertising</span><span class="v">None</span></div>
+        <div class="cell"><span class="k">Cloud backup</span><span class="v">Off</span></div>
+      </div>
+    </div>
+
+    <section class="policy">
+      <div class="sheet col">
+        <h2>What the app keeps</h2>
+        <p>MeterCraft keeps your settings, practice options, presets, songs and setlists in the app&rsquo;s own private storage on your phone. While you edit a song or setlist, it also keeps your unsaved changes there, so they are not lost if Android closes the app. Nothing else is stored. Uninstalling the app deletes all of it.</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <div class="sheet col">
+        <h2>What leaves your phone</h2>
+        <p>Only what you send yourself, and only when you tap to send it:</p>
+        <p><strong>Share</strong> hands a song or setlist, as plain text, to the app you pick from Android&rsquo;s share menu, such as email or messages.</p>
+        <p>MeterCraft has no import or export and does not open or save files.</p>
+        <p>Directive Craft LLC never receives any of it. The app has no way to reach us or anyone else.</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <div class="sheet col">
+        <h2>Backups</h2>
+        <p>Android&rsquo;s cloud backup is turned off for MeterCraft, so your settings, songs and setlists are not copied to Google&rsquo;s servers.</p>
+        <p>MeterCraft&rsquo;s data is also left out of Android&rsquo;s phone-to-phone transfer, so on a new phone MeterCraft starts fresh. To move a song or setlist, share it as text.</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <div class="sheet col">
+        <h2>Permissions</h2>
+        <p>MeterCraft does not ask for internet, location, contacts, camera, microphone or storage permissions.</p>
+        <p><strong>Foreground service (media playback)</strong> keeps the metronome playing while the screen is locked or another app is open. It runs only while MeterCraft is playing.</p>
+        <p><strong>Notifications</strong> are used for one thing: the &ldquo;MeterCraft is playing&rdquo; notice shown while it plays, which you can tap to return to the app. On Android 13 and later the app asks first. If you decline, MeterCraft still plays.</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <div class="sheet col">
+        <h2>Purchase</h2>
+        <p>MeterCraft is bought through Google Play. Google handles the payment under its own privacy policy. Nothing from inside the app is part of that.</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <div class="sheet col">
+        <h2>Who it is for</h2>
+        <p>MeterCraft is made for musicians. It is not directed at children.</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <div class="sheet col">
+        <h2>Changes to this policy</h2>
+        <p>If this policy changes, the new version will be posted here with a new effective date. A change that lets the app send data would mean adding an internet permission, which Android shows on the app&rsquo;s Google Play page.</p>
+      </div>
+    </section>
+
+    <section class="policy">
+      <div class="sheet col">
+        <h2>Contact</h2>
+        <p>Questions about this policy can be sent <a class="email-link" href="#">directly to the studio</a>.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="sheet">
+      <div class="foot-top">
+        <span class="foot-mark">DirectiveCraft &nbsp;·&nbsp; LLC</span>
+        <nav class="foot-links">
+          <a href="/">Home</a>
+          <a href="/testing">Test report</a>
+          <a href="/privacy">Privacy</a>
+          <a href="/lyecraft/privacy/">LyeCraft privacy</a>
+          <a href="https://freqcraft.app" target="_blank" rel="noopener noreferrer">FreqCraft</a>
+          <a class="email-link" href="#">Contact</a>
+        </nav>
+      </div>
+      <p class="foot-rev">MeterCraft privacy policy · Doc DC-004-P · Effective 2026-12-06 · No tracking on this page</p>
+    </div>
+  </footer>
+
+
+<script>
+  // Email is never in the HTML source — assembled at runtime so scrapers can't harvest it.
+  // Change the two parts below if the address changes; never put the full address in HTML.
+  (function () {
+    var addr = 'contact' + '@' + 'directivecraft.com';
+    document.querySelectorAll('.email-link').forEach(function (el) {
+      el.href = 'mailto:' + addr;
+    });
+  })();
+</script>
+
+</body>
+</html>
