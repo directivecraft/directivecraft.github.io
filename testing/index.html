@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="canonical" href="https://www.directivecraft.com/testing/" />
   <title>How FreqCraft Is Tested — Release QA · Directive Craft LLC</title>
-  <meta name="description" content="How Directive Craft tests FreqCraft before release: 417 automated tests, a two-device physical release gate, severity-triaged known issues, and a written ship / no-ship decision." />
+  <meta name="description" content="FreqCraft 1.3.0 test results: 996 automated tests passed, four app languages checked on Moto G 2025, and the signed APK and app bundle verified." />
   <link rel="icon" href="/favicon.ico" sizes="any" />
   <link rel="icon" type="image/png" sizes="32x32" href="/assets/favicon-32.png" />
   <link rel="apple-touch-icon" href="/assets/apple-touch-icon.png" />
@@ -372,10 +372,9 @@
       <div class="sheet col">
         <h1>How FreqCraft is tested.</h1>
         <p class="lede">
-          Before FreqCraft ships, it has to earn it. This is the actual release procedure the
-          app is held to, the one that answers a single question under pressure:
-          <strong>is this build safe to release?</strong> Reproduced in full below, sanitized
-          only of internal file paths. Nothing hidden, including what the tests caught.
+          FreqCraft 1.3.0 passed <strong>996 automated tests</strong>. We also checked the signed
+          build on a Moto G 2025 and compared its contents with the signed app bundle.
+          The 1.2.1 test procedure and its findings are preserved below as a release record.
         </p>
       </div>
     </section>
@@ -392,30 +391,43 @@
         <div class="case-block">
           <h2>The approach</h2>
           <div class="prose">
-            <p>Two layers, narrowest net first: an <strong>automated adversarial test suite</strong>, then a <strong>physical-device pass</strong> that ends in a release gate. Every test has an explicit pass condition.</p>
-            <p>Known issues are triaged by severity and disclosed, not buried. The gate states, in writing, ship or don&rsquo;t ship.</p>
+            <p>We start with automated checks and static analysis, verify the signed APK, and use the phone pass for behavior that needs real hardware. Every check has an explicit pass condition. We verify the signed bundle against the tested APK before submission.</p>
+            <p>A release decision records the evidence and any open issues. We check the whole class of failures and use known or deliberately introduced defects to verify that the tests can catch them.</p>
           </div>
         </div>
       </div>
     </section>
 
-    <div class="readout" aria-label="Procedure at a glance">
+    <div class="readout" aria-label="FreqCraft 1.3.0 verification at a glance">
       <div class="readout-inner">
-        <div class="cell"><span class="k">Automated tests</span><span class="v">417</span></div>
-        <div class="cell"><span class="k">Manual procedures</span><span class="v">22</span></div>
-        <div class="cell"><span class="k">Physical devices</span><span class="v">02</span></div>
-        <div class="cell"><span class="k">Known issues</span><span class="v">Sev</span></div>
+        <div class="cell"><span class="k">Automated tests</span><span class="v">996</span></div>
+        <div class="cell"><span class="k">Numeric fields</span><span class="v">11</span></div>
+        <div class="cell"><span class="k">App languages</span><span class="v">04</span></div>
+        <div class="cell"><span class="k">Bundle parity</span><span class="v">Pass</span></div>
         <div class="cell"><span class="k">Gate decision</span><span class="v">Written</span></div>
       </div>
-      <p class="readout-note">417 automated tests and 22 manual procedures, run on two physical handsets. Counts verified against the source before publishing. The automated suite has already earned its keep twice: it caught a readout-overflow defect, and later a teardown race that four rounds of code review missed. Both are documented below.</p>
+      <p class="readout-note">The 996-test count is the Flutter suite for FreqCraft 1.3.0 (9), verified December 14, 2026. The device and bundle checks below are separate evidence.</p>
     </div>
 
-    <section class="doc-head">
+    <section class="block" id="freqcraft-1-3-0">
       <div class="sheet col">
-        <div class="doc-title">FreqCraft Mobile QA Test SOP</div>
+        <div class="case-block">
+          <h2>FreqCraft 1.3.0 release verification</h2>
+          <div class="prose">
+            <p>Flutter analysis passed and all 996 automated tests passed. The suite checked point and comma decimal entry, rejection of pasted grouping spaces in all 11 numeric fields, preservation of the previous value after rejection, and layout across the shipped languages. Reintroducing the old grouping bug made the new regression test fail as expected.</p>
+            <p>On the Moto G 2025, we checked English, Latin American Spanish, German and Japanese, plus background playback, the session notification and End Session. The owner also confirmed that physically unplugging wired headphones stopped playback.</p>
+            <p>The signed app bundle passed signature and manifest checks. Its 22 shipped code, native library and asset payload files matched the production APK byte for byte.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="doc-head" id="freqcraft-1-2-1">
+      <div class="sheet col">
+        <div class="doc-title">FreqCraft Mobile QA Test SOP &middot; 1.2.1 archive</div>
         <div class="doc-meta">
           Version 1.5 &nbsp;·&nbsp; 2026-11-17 &nbsp;·&nbsp; Directive Craft LLC<br>
-          App: FreqCraft Android 1.2.1 (Flutter/Dart) &nbsp;·&nbsp; Status: ACTIVE, release QA procedure
+          App: FreqCraft Android 1.2.1 (Flutter/Dart) &nbsp;·&nbsp; Status: historical release QA record
         </div>
         <div class="doc-purpose">
           <p><strong>Purpose.</strong> Define and execute pre-launch QA across two layers: an automated adversarial suite, then hands-on device work, a manual pass on the primary handset (Phase A) and physical-device release qualification on both handsets (Phase B). Phase B is the release gate; the app bundle is not submitted to the store until every Phase B criterion is met.</p>
@@ -771,7 +783,7 @@
     <section class="cta">
       <div class="sheet col">
         <h2>This is the app it ships.</h2>
-        <p>FreqCraft is built and tested the way this page describes: precision audio, zero data collection, one-time purchase. See it for yourself.</p>
+        <p>Explore the app behind these test records: precision audio, zero data collection, and a one-time purchase.</p>
         <a class="act" href="https://freqcraft.app" target="_blank" rel="noopener noreferrer">See FreqCraft <span class="arr">&rarr;</span></a>
       </div>
     </section>
@@ -792,7 +804,7 @@
           <a class="email-link" href="#">Contact</a>
         </nav>
       </div>
-      <p class="foot-rev">FreqCraft QA SOP · Doc DC-000-T · App 1.2.1 · No tracking on this page</p>
+      <p class="foot-rev">FreqCraft QA · Doc DC-000-T · 1.3.0 results and 1.2.1 archive · No tracking on this page</p>
     </div>
   </footer>
 

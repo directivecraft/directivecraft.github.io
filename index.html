@@ -476,12 +476,12 @@
     <!-- ══ READOUT ═════════════════════════════════════ -->
     <div class="readout" aria-label="Studio measurements">
       <div class="readout-inner">
-        <div class="cell"><span class="k">Automated tests</span><span class="v">417<small>/417</small></span></div>
+        <div class="cell"><span class="k">Automated tests</span><span class="v">996<small>/996</small></span></div>
         <div class="cell"><span class="k">Data points</span><span class="v">000</span></div>
-        <div class="cell"><span class="k">Release devices</span><span class="v">02</span></div>
+        <div class="cell"><span class="k">App languages tested</span><span class="v">04</span></div>
         <div class="cell"><span class="k">Subscriptions</span><span class="v">00</span></div>
       </div>
-      <p class="readout-note">That suite has twice caught a defect code review missed, one of them after four review rounds. <a href="/testing">Read the log &rarr;</a></p>
+      <p class="readout-note">FreqCraft 1.3.0 passed 996 automated tests, including number entry, session controls and layout across four languages. <a href="/testing/">Read the test record &rarr;</a></p>
     </div>
 
     <!-- ══ REGISTER ════════════════════════════════════ -->
@@ -523,12 +523,11 @@
         <h2>What has shipped</h2>
         <div class="entry">
           <h3><span class="ord">001</span>FreqCraft</h3>
-          <p class="meta">Android &nbsp;·&nbsp; v1.2.1 &nbsp;·&nbsp; Flutter/Dart &nbsp;·&nbsp; com.directivecraft.freqcraft &nbsp;·&nbsp; live on Google&nbsp;Play</p>
+          <p class="meta">Android &nbsp;·&nbsp; Flutter/Dart &nbsp;·&nbsp; com.directivecraft.freqcraft &nbsp;·&nbsp; live on Google&nbsp;Play</p>
           <p>
             A precision binaural and isochronic tone generator. Every Hz value visible,
             every parameter editable, multi-voice sessions, a live waveform, timed
-            sessions with perceptual fades, and background audio that ducks other apps
-            rather than interrupting them.
+            sessions with perceptual fades, and playback alongside other audio.
           </p>
           <div class="links">
             <a href="https://play.google.com/store/apps/details?id=com.directivecraft.freqcraft" target="_blank" rel="noopener noreferrer">Google Play &rarr;</a>
@@ -585,13 +584,13 @@
       <div class="sheet col">
         <h2>The release gate</h2>
         <p class="intro">
-          Nothing leaves this studio without a written ship / no-ship decision against
-          every criterion. FreqCraft&nbsp;1.2.1 cleared it on two physical handsets — the
-          oldest and the newest Android versions it supports.
+          Every release needs a written decision based on its test evidence.
+          For FreqCraft&nbsp;1.3.0, we verified the signed APK, tested it on a Moto G 2025,
+          and checked that the signed app bundle matched the tested APK.
         </p>
         <div class="gatemark">
-          <div class="stamp" role="img" aria-label="Current status: pass">PASS</div>
-          <p class="cap"><b>FreqCraft 1.2.1</b>417 / 417 automated · 22 manual procedures · 2 devices · 2026</p>
+          <div class="stamp" role="img" aria-label="FreqCraft 1.3.0 release verification passed">PASS</div>
+          <p class="cap"><b>FreqCraft 1.3.0 (9)</b>996 / 996 automated · Moto G 2025 · signed APK and bundle verified</p>
         </div>
       </div>
     </section>
